@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/**
+ * Tailwind v4 uses CSS-based theming via @theme.
+ * Map design tokens to CSS variables so dark mode and brand colors stay consistent.
+ */
+
+@theme inline {
+  --color-background: #09090b;
+  --color-foreground: #fafafa;
+  --color-muted: #a1a1aa;
+  --color-accent: #fbbf24;
+  --font-sans: var(--font-geist-sans), "Noto Sans Thai", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(251, 191, 36, 0.08), transparent 70%),
+    var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+/* Make sure Thai text renders crisply alongside Latin script. */
+:lang(th) {
+  font-feature-settings: "kern", "liga";
+  line-height: 1.7;
+}
+
+/* Reset prose inline-code default backticks — we use our own CodeBlock for blocks. */
+.prose :where(code):not(:where([class~="not-prose"] *))::before,
+.prose :where(code):not(:where([class~="not-prose"] *))::after {
+  content: none;
+}
+
+.prose :where(code):not(:where([class~="not-prose"] *)) {
+  background: rgb(39 39 42 / 0.6);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+  font-size: 0.875em;
+  color: rgb(252 211 77);
+}
